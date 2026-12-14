@@ -1,0 +1,2 @@
+# excel_addin_additional_functions
+Excelの独自マクロの定義し、リボン部分に機能を登録し簡単に呼び出せるようにするアドインファイル。
