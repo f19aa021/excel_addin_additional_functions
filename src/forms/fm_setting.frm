@@ -13,41 +13,69 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'フォームを開いたときの初期動作
 Private Sub UserForm_Initialize()
 
+    With ComboBoxFrameColor
+        .AddItem "赤"
+        .AddItem "青"
+        .AddItem "黒"
+    End With
+
+    '設定フォームを開いたとき設定値のカスタムプロパティが定義されていなかった場合、
+    '初期値を指定して定義
+    'その後、フォームの項目にカスタムプロパティの値をセット
     With ThisWorkbook
-        If is_exist_key("cpFrame Width") Then
-            Me.TextBox1.Value = .CustomDocumentProperties("cpFrame Width").Value
+        'FrameWidth
+        If Not is_exist_key("cpFrameWidth") Then
+            .CustomDocumentProperties.Add _
+                Name:="cpFrameWidth", LinkToContent:=False, _
+                Type:=msoPropertyTypeString, Value:=INITIAL_VALUE_FRAME_WIDTH
         End If
-        If is_exist_key("cpFrameHeight") Then
-            Me.TextBox2.Value = .CustomDocumentProperties("cpFrameHeight").Value
+        Me.TextBoxFrameWidth.Value = .CustomDocumentProperties("cpFrameWidth").Value
+        'FrameHeight
+        If Not is_exist_key("cpFrameHeight") Then
+            .CustomDocumentProperties.Add _
+                Name:="cpFrameHeight", LinkToContent:=False, _
+                Type:=msoPropertyTypeString, Value:=INITIAL_VALUE_FRAME_HEIGHT
         End If
+        Me.TextBoxFrameHeight.Value = .CustomDocumentProperties("cpFrameHeight").Value
+        'FrameColor
+        If Not is_exist_key("cpFrameColor") Then
+            .CustomDocumentProperties.Add _
+                Name:="cpFrameColor", LinkToContent:=False, _
+                Type:=msoPropertyTypeString, Value:=INITIAL_VALUE_FRAME_COLOR
+        End If
+        Me.ComboBoxFrameColor.Value = .CustomDocumentProperties("cpFrameColor").Value
     End With
     
 End Sub
 
-Private Sub CommandButtonSettingSave_Click()
+'枠の色選択コンボボックスが変更されたときの動作
+Private Sub ComboBoxFrameColor_Change()
 
+    'ラベルの横に置いた色サンプルを選択した色に変更
+    Me.LabelFrameColorSample.BackColor = get_color_code(Me.ComboBoxFrameColor.Value)
+
+End Sub
+
+'保存ボタンをクリックしたときの動作
+Private Sub CommandButtonSettingSave_Click()
+    
     With ThisWorkbook
-        page_caption = MultiPagel.Pages.Item(Me.MultiPagel.Value).Caption
+        '現在のページのキャプションタイトルを取得
+        page_caption = MultiPage.Pages.Item(Me.MultiPage.Value).Caption
+        
+        'キャプションタイトルごとにどの項目を保存するか分岐
         Select Case page_caption
-        
-        Case "汎用パーツ"
-            If is_exist_key("cpFrame Width") Then
-                .CustomDocumentProperties("cpFrameWidth").Value = Me.TextBox1.Value
-            Else
-                .CustomDocumentProperties.Add _
-                    Name:="cpFrameWidth", LinkToContent:=False, _
-                    Type:=msoPropertyTypeString, Value:=Me.TextBox1.Value
-            End If
-        
-            If is_exist_key("cpFrameHeight") Then
-                .CustomDocument Properties("cpFrameHeight").Value = Me.TextBox2.Value
-            Else
-                .CustomDocumentProperties.Add _
-                    Name:="cpFrameHeight", LinkToContent:=False, _
-                    Type:=msoPropertyTypeString, Value:=Me.TextBox2.Value
-            End If
+            '汎用パーツの場合
+            Case "汎用パーツ"
+                'FrameWidth
+                .CustomDocumentProperties("cpFrameWidth").Value = Me.TextBoxFrameWidth.Value
+                'FrameHeight
+                .CustomDocumentProperties("cpFrameHeight").Value = Me.TextBoxFrameHeight.Value
+                'FrameColor
+                .CustomDocumentProperties("cpFrameColor").Value = Me.ComboBoxFrameColor.Value
         End Select
     End With
     
@@ -55,9 +83,11 @@ Private Sub CommandButtonSettingSave_Click()
 
 End Sub
 
+'キャンセルボタンをクリックしたときの動作
 Private Sub CommandButtonSettingCancel_Click()
 
-    Unload.Me
+    '自身を閉じる
+    Unload Me
 
 End Sub
 
