@@ -15,12 +15,9 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 'フォームを開いたときの初期動作
 Private Sub UserForm_Initialize()
-
-    With ComboBoxFrameColor
-        .AddItem "赤"
-        .AddItem "青"
-        .AddItem "黒"
-    End With
+    
+    '汎用パーツ>枠作成 の枠の色のコンボボックス一覧に、カラーパレットの色名をセット
+    ComboBoxFrameColor.List = get_color_names()
 
     '設定フォームを開いたとき設定値のカスタムプロパティが定義されていなかった場合、
     '初期値を指定して定義

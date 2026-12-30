@@ -7,9 +7,9 @@ Sub MakeFrame(control As IRibbonControl)
     Dim frame_height As Integer
     Dim frame_color As Long
     
-    'カスタムプロパティが定義されているか確認し、
-    '定義されているなら、変数にセット
-    '定義されていないなら、初期値を指定して定義、その後変数にセット
+    'カスタムプロパティが定義されていなかった場合、
+    '初期値を指定して定義
+    'その後ワーク変数にセット
     With ThisWorkbook
         'FrameWidth
         If Not is_exist_key("cpFrameWidth") Then
@@ -66,7 +66,7 @@ Sub MakeFukidashi(control As IRibbonControl)
     'variable
     Dim fukidashi_width As Integer
     Dim fukidashi_height As Integer
-    Dim fukidashi_color As Integer
+    Dim fukidashi_color As Long
     
     fukidashi_width = 156
     fukidashi_height = 67
@@ -102,7 +102,7 @@ End Sub
 Sub MakeCommentTag(control As IRibbonControl)
     
     'variable
-    Dim commenttag_color As Integer                   'コメントタグの色
+    Dim commenttag_color As Long                      'コメントタグの色
     Dim commenttag_frame As Shape                   'パーツ１：枠
     Dim commenttag_frame_width As Integer        'パーツ１：枠の幅
     Dim commenttag_frame_height As Integer       'パーツ１：枠の高さ
