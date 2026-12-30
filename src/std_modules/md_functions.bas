@@ -190,6 +190,27 @@ Sub MakeCommentTag(control As IRibbonControl)
 
 End Sub
 
+'方眼紙の新規シートを作成
+Sub MakeNewSheetOfGraphPaper(control As IRibbonControl)
+    
+    '現在アクティブなシートの後ろに作成
+    Sheets.Add After:=ActiveSheet
+    
+    'セルを全選択
+    Cells.Select
+    'フォントを変更
+    With Selection
+        .Font.Name = "Meiryo UI"
+        .Font.Size = 11
+    End With
+    '列幅を方眼紙になるよう調整
+    Selection.ColumnWidth = 1.82
+    
+    '全選択を解除(A1セルを選択)
+    Range("A1").Select
+
+End Sub
+
 '方眼紙上に表を作成する
 Sub MakeTableForGraphPaper(control As IRibbonControl)
 

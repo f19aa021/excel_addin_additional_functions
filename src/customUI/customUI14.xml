@@ -28,6 +28,13 @@
         </group>
         <group id="grpUtility" label="便利機能">
           <button
+            id="btnMakeNewSheetOfGraphPaper"
+            imageMso="ImportOpml"
+            size="large"
+            label="方眼紙の&#xD;新規シートを作成&#xD;"
+            onAction="MakeNewSheetOfGraphPaper"
+          />
+          <button
             id="btnMakeTableForGraphPaper"
             imageMso="LayoutTable"
             size="large"
